@@ -490,8 +490,9 @@ export default {
         }
 
         function resetValue() {
-            setValue(initValue.value || null);
-            emit('trigger-event', { name: 'change', event: { value: initValue.value || null } });
+            // `??`: an initial value of 0 or false is a choice, kept on reset
+            setValue(initValue.value ?? null);
+            emit('trigger-event', { name: 'change', event: { value: initValue.value ?? null } });
         }
 
         function handleClickOutside(event) {
@@ -835,8 +836,8 @@ export default {
 
                 emit('trigger-event', { name: 'initValueChange', event: { value: initValue.value } });
             },
-            { immediate: true },
-            { deep: true }
+            // one options object: Vue ignores a fourth argument
+            { immediate: true, deep: true }
         );
 
         watch(
