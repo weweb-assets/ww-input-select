@@ -874,7 +874,7 @@ export default {
 
                 if (isReadonly.value) {
                     wwLib.wwNotification.open({
-                        text: `The select can't be forced open because it's readonly.`,
+                        text: `The select can't be opened in the editor because it's readonly.`,
                         duration: 3000,
                     });
 
@@ -895,12 +895,15 @@ export default {
                 emit('update:sidepanel-content', {
                     path: 'forceOpenInEditor',
                     value: false,
+                    notice: 'selectClosedReadonly',
                 });
 
-                wwLib.wwNotification.open({
-                    text: `Force open in editor has been disabled because the select is readonly.`,
-                    duration: 3000,
-                });
+                if (!wwLib.editor?.isolatedCanvas) {
+                    wwLib.wwNotification.open({
+                        text: "The select has been closed in the editor because it's readonly.",
+                        duration: 3000,
+                    });
+                }
             }
         });
         /* wwEditor:end */
@@ -1077,6 +1080,15 @@ export default {
         };
     },
     methods: {
+        /* wwEditor:start */
+        toggleForceOpenInEditor() {
+            if (!this.isEditing) return;
+            this.$emit('update:sidepanel-content', {
+                path: 'forceOpenInEditor',
+                value: !this.forceOpenInEditor,
+            });
+        },
+        /* wwEditor:end */
         resetLastTriggerComponentAction() {
             this.lastTriggeredComponentAction = Date.now();
         },
