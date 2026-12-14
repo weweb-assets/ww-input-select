@@ -894,12 +894,15 @@ export default {
                 emit('update:sidepanel-content', {
                     path: 'forceOpenInEditor',
                     value: false,
+                    notice: 'selectClosedReadonly',
                 });
 
-                wwLib.wwNotification.open({
-                    text: `The select has been closed in the editor because it's readonly.`,
-                    duration: 3000,
-                });
+                if (!wwLib.editor?.isolatedCanvas) {
+                    wwLib.wwNotification.open({
+                        text: "The select has been closed in the editor because it's readonly.",
+                        duration: 3000,
+                    });
+                }
             }
         });
         /* wwEditor:end */
